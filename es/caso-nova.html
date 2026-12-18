@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nova. App de ayudante universitario para planificar y estudiar en un solo flujo — Consuelo Oyarvide</title>
+<meta content="Portfolio profesional en español, con fondo negro y detalles púrpura. Se recorre de la portada a los proyectos por sector y a cada caso, que se lee en cuatro partes (Pattern, Proof, Progression y Positioning). Tiene una barra fija con Home, Contacto, Sobre mí y Experiencia." name="claude:search"/>
+<meta content="Un ayudante universitario que junta en una sola app el timer, las metas, el calendario, los grupos y los apuntes de estudio." name="description"/>
+<script>document.documentElement.classList.add('js')</script>
+<link href="../assets/styles.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="appbar">
+<a aria-label="Home: Consuelo Oyarvide Portfolio" class="appbar__brand" href="index.html"><span class="appbar__home"><svg aria-hidden="true" class="icon" focusable="false" viewbox="0 0 24 24"><path d="M12 3 3 11h2v9h5v-6h4v6h5v-9h2z" fill="currentColor"></path></svg></span><span class="appbar__name">Consuelo Oyarvide<span class="appbar__sub">Portfolio</span></span></a>
+<span class="appbar__sp"></span>
+<nav aria-label="Secciones del sitio" class="appbar__nav"><a aria-current="page" class="nav-link" href="proyectos.html">Proyectos</a><a class="nav-link" href="contacto.html">Contacto</a><a class="nav-link" href="sobre-mi.html">Sobre mí</a></nav>
+</header>
+<main id="main">
+<article class="case">
+<div class="band band--left casehero reveal"><div class="band__img"></div><div class="casehero__txt"><p class="casehero__eyebrow doc-label">Estrategia de Producto &amp; Sistemas de Uso</p><div class="titlerow"><a aria-label="Volver a la página anterior" class="backbtn" data-back="" href="sector-producto.html"><svg aria-hidden="true" focusable="false" height="24" viewbox="0 0 24 24" width="24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-linecap="square" stroke-width="2"></path></svg></a><h1 class="casehero__title">Nova. App de ayudante universitario para planificar y estudiar en un solo flujo</h1></div><p class="casehero__sub">Un ayudante universitario que junta en una sola app el timer, las metas, el calendario, los grupos y los apuntes de estudio.</p><a aria-label="Abrir la app de Nova (se abre en una pestaña nueva)" class="app-link" href="https://oyarvideconsueloscript.github.io/nova.app" rel="noopener noreferrer" target="_blank">Abrir la app de Nova</a></div></div>
+<section class="psec reveal" data-p="pattern" id="pattern">
+<header class="psec__head"><span aria-hidden="true" class="psec__num">01</span><h2 class="psec__title">Pattern</h2></header>
+<div class="rich rich--nova"><div class="rc-wrap">
+<p class="rc-p__sub">El patrón que Nova resuelve: estudiar implica usar muchas herramientas sueltas y ninguna conoce a las otras.</p>
+<div class="rc-grid">
+<article class="rc-card">
+<h3>El problema</h3>
+<p>En Argentina, menos del 50 % de los estudiantes universitarios llega a recibirse. Estudiar sin una estructura clara, sin fechas a la vista y sin un grupo de apoyo es parte de lo que lleva a abandonar.</p>
+<p>Nova convierte la cursada en un flujo único: planificar, estudiar, coordinar con otros y guardar los apuntes, todo en un mismo lugar.</p>
+</article>
+<article class="rc-card">
+<h3>Qué hace la app</h3>
+<ul>
+<li>Plan de estudio con metas y prioridades semanales</li>
+<li>Timer por bloques de estudio con pausas</li>
+<li>Fechas importantes y alarmas</li>
+<li>Grupos por carrera y por tema, con foro y chat</li>
+<li>Apuntes propios y de la comunidad</li>
+<li>Mapa de cafés y bibliotecas para estudiar</li>
+</ul>
+</article>
+<article class="rc-card rc-card--hot">
+<h3>El criterio de diseño</h3>
+
+<p>Regla de sistema: estados de botón (hover, activo, foco) en el color elegido al 100 %.</p>
+</article>
+</div>
+</div></div>
+</section>
+<section class="psec reveal" data-p="proof" id="proof">
+<header class="psec__head"><span aria-hidden="true" class="psec__num">02</span><h2 class="psec__title">Proof</h2></header>
+<div class="rich rich--nova"><div class="rc-wrap">
+<p class="rc-p__sub">Lo que existe hoy y se puede abrir, medir o revisar.</p>
+<div class="rc-grid">
+<article class="rc-card"><p class="rc-big">28+</p><p class="rc-label">frames de Figma como fuente única: pantallas, tablero general, userflow, kit de componentes y sets de íconos</p></article>
+<article class="rc-card"><p class="rc-big">17</p><p class="rc-label">páginas de sección, más el <code>index.html</code>, armadas en HTML, CSS y JS sin build ni dependencias</p></article>
+<article class="rc-card"><p class="rc-big">27</p><p class="rc-label">cafés y bibliotecas cargados en el mapa desde un archivo KML</p></article>
+<article class="rc-card"><p class="rc-big">51</p><p class="rc-label">archivos en total, unos 600 KB; el más pesado, 147 KB</p></article>
+</div>
+
+<div class="rc-grid" style="margin-top:14px">
+<article class="rc-card">
+<h3>Del diseño al código</h3>
+<ul>
+<li>Íconos Material Symbols del set original</li>
+<li>Tipografías autoalojadas y mapa Leaflet alojado en el repo, sin CDN</li>
+<li>Rutas por hash, datos en <code>localStorage</code> y calendario con la fecha real</li>
+<li>Publicada con GitHub Pages en un repo propio</li>
+</ul>
+</article>
+<article class="rc-card">
+<h3>Preparada para el backend</h3>
+<ul>
+<li>Guía <code>BACKEND-JAVA.md</code> y contrato <code>openapi.yaml</code></li>
+<li><code>SECURITY.md</code>, validación de archivos y limpieza de texto en <code>security.js</code></li>
+<li>Script de chequeo de seguridad incluido</li>
+<li>Puntos de conexión marcados como <code>TODO(backend)</code></li>
+</ul>
+</article>
+</div>
+<div class="rc-shot">Espacio para capturas: Inicio, Timer, Calendario, Grupos y Mapa (se suman directo en el portfolio)</div>
+<p class="rc-note"><b>Límites que declaro:</b> el login y el registro son simulados, los datos viven solo en el navegador, las alarmas se guardan pero no suenan y la app todavía no se probó con usuarios.</p>
+</div></div>
+</section>
+<section class="psec reveal" data-p="progression" id="progression">
+<header class="psec__head"><span aria-hidden="true" class="psec__num">03</span><h2 class="psec__title">Progression</h2></header>
+<div class="rich rich--nova"><div class="rc-wrap">
+<p class="rc-p__sub">Cómo evolucionó el producto y qué corregí en el camino.</p>
+<ol class="rc-steps">
+<li>
+<div><h3>Diseño en Figma</h3>
+<p>Arquitectura de información, userflow, kit UX/UI con atomic design y prototipo navegable de la app mobile a 390 px.</p></div>
+</li>
+<li>
+<div><h3>Primer pase a código. Descartado</h3>
+<p>La primera versión web era una plantilla genérica, con íconos y layout estándar. La reemplacé por una versión fiel a los frames.</p></div>
+</li>
+<li>
+<div><h3>Reconstrucción con fuente única</h3>
+<p>Rehice el código pantalla por pantalla desde los frames, con una regla clara: lo que no está en el diseño se marca como inferido. Los flujos inferidos quedaron documentados.</p></div>
+</li>
+
+<li>
+<div><h3>Responsive, mapa y publicación</h3>
+<p>Versión que se adapta a celular, tablet y computadora, mapa con 27 lugares y publicación en GitHub Pages. Como la subida web no admite carpetas anidadas, el repo quedó con todos los archivos en la raíz. El repo de git propio está listo.</p></div>
+</li>
+</ol>
+</div></div>
+</section>
+<section class="psec reveal" data-p="positioning" id="positioning">
+<header class="psec__head"><span aria-hidden="true" class="psec__num">04</span><h2 class="psec__title">Positioning</h2></header>
+<div class="rich rich--nova"><h2>Aporte conceptual</h2><p class="rc-note"><b>La posición:</b> Estudiar implica usar muchas herramientas sueltas y ninguna conoce a las otras. Nova convierte la cursada en un flujo único: planificar, estudiar, coordinar con otros y guardar los apuntes, todo en un mismo lugar.</p><h3>Cómo lo sostiene</h3><ul><li>Plan de estudio con metas y prioridades semanales, timer por bloques y alarmas para las fechas importantes.</li><li>Grupos por carrera y por tema, con foro y chat, y apuntes propios y de la comunidad.</li></ul></div>
+</section>
+</article><footer class="sitefoot">
+<span class="footer__brand">Portfolio - Consuelo Oyarvide</span>
+<span class="footer__links"><a class="link" href="https://www.linkedin.com/in/oyarvideconsuelo/" rel="noopener noreferrer" target="_blank">LinkedIn</a><span aria-hidden="true" class="sep">|</span><a class="link" href="https://independent.academia.edu/ConsueloOyarvide" rel="noopener noreferrer" target="_blank">Academia</a><span aria-hidden="true" class="sep">|</span><a class="link" href="https://www.instagram.com/consuelo.dsn" rel="noopener noreferrer" target="_blank">Instagram</a><span aria-hidden="true" class="sep">|</span><a class="link" href="https://github.com/OyarvideConsueloScript" rel="noopener noreferrer" target="_blank">GitHub</a>
+<button aria-label="Volver arriba" class="icon-btn icon-btn--outlined" data-top="" type="button"><svg aria-hidden="true" class="icon" focusable="false" viewbox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"></path></svg></button></span>
+</footer>
+</main>
+<div aria-live="polite" class="toast" role="status"></div>
+<script defer="" src="../assets/main.js"></script>
+</body>
+</html>
