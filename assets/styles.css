@@ -263,7 +263,7 @@ a { color: var(--fg); text-decoration: underline; text-underline-offset: 0.2em; 
   width: min(100%, 15rem); margin: var(--sp-2);
   padding: 0.7rem 0.7rem 2.6rem;
   background: var(--color-polaroid);
-  transform: rotate(-6deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform: rotate(6deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transform-style: preserve-3d;
   transition: transform var(--dur-base) var(--ease);
   box-shadow: 0 1.2rem 2rem var(--color-black);
@@ -820,7 +820,7 @@ body{overflow-x:clip}
 .cert__t{padding-top:.75rem}
 .cert__t h3{margin:.25rem 0 .25rem;font-size:1.125rem;line-height:1.25}
 .cert__t p{margin:0}
-.zoombox button{width:auto;min-width:48px;height:48px;padding:0 1rem;border:2px solid #ffffff;background:#000000;color:#ffffff}
+.zoombox button{display:grid;place-items:center;width:48px;min-width:48px;height:48px;padding:0;border:2px solid #ffffff;background:#000000;color:#ffffff}
 .zoombox button:hover{background:#ffffff;color:#000000}
 .zoombox button:active{background:#cac2bc;border-color:#cac2bc;color:#000000}
 
@@ -1108,6 +1108,10 @@ button.tile:hover .tile__img{border-color:#bd88a8}
 .band__img{filter:grayscale(1) brightness(1.45) contrast(1.1) url(#duo7)}
 .band:hover .band__img,.band:focus-visible .band__img,.band[aria-current] .band__img{filter:grayscale(1) brightness(1.45) contrast(1.1) url(#duo9)}
 
+.about__contact .about__tz{display:inline-flex;align-items:center;gap:.75rem;justify-self:end;color:#ffffff;background:none;padding:0;font:400 12pt/1.2 Helvetica,Arial,sans-serif}
+.about__contact .about__tz .tzchip__g{width:2rem;height:1.25rem;flex:none;color:#ffffff}
+.about__contact .about__tz .tzchip__h{font-weight:400}
+.about__contact .about__tz .tzchip__f{width:1.6rem}
 /* MOBILE:BEGIN — escala tipográfica para lectura en celular (pt). Cuerpo 12, texto chico 10,5, etiquetas 10. Títulos: 30 / 20 / 17 / 15 / 13. scale.py no toca este bloque. */
 @media (max-width:40rem){
   .brand__title{font-size:30pt!important}

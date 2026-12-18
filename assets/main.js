@@ -55,7 +55,7 @@
       const prev = document.activeElement;
       const lb = document.createElement('div'); lb.className = 'zoombox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', im.alt);
       const big = document.createElement('img'); big.src = im.currentSrc || im.src; big.alt = im.alt;
-      const x = document.createElement('button'); x.type = 'button'; x.textContent = document.documentElement.lang === 'en' ? 'Close' : 'Cerrar';
+      const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Cerrar'); x.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
       lb.append(big, x); document.body.append(lb); document.body.style.overflow = 'hidden'; x.focus();
       const close = () => { lb.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); prev && prev.focus && prev.focus(); };
       const key = ev => { if (ev.key === 'Escape') close(); if (ev.key === 'Tab') { ev.preventDefault(); x.focus(); } };
@@ -77,7 +77,7 @@
     const prev = document.activeElement;
     const lb = document.createElement('div'); lb.className = 'zoombox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', btn.dataset.alt || '');
     const big = document.createElement('img'); big.src = btn.dataset.cert; big.alt = btn.dataset.alt || '';
-    const x = document.createElement('button'); x.type = 'button'; x.textContent = document.documentElement.lang === 'en' ? 'Close' : 'Cerrar';
+    const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Cerrar'); x.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
     lb.append(big, x); document.body.append(lb); document.body.style.overflow = 'hidden'; x.focus();
     const close = () => { lb.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); prev && prev.focus && prev.focus(); };
     const key = ev => { if (ev.key === 'Escape') close(); if (ev.key === 'Tab') { ev.preventDefault(); x.focus(); } };
