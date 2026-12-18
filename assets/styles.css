@@ -998,15 +998,6 @@ button.tile:hover .tile__img{border-color:#bd88a8}
 .abox:first-child ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2rem}
 @media (max-width:60rem){.abox:first-child ul{grid-template-columns:minmax(0,1fr)}}
 .screen--xp .xp>.xp__h:first-child{margin-top:0}
-/* Certificados: una sola fila de logos chicos; el nombre y la fecha aparecen en una línea debajo al pasar, enfocar o tocar */
-.screen--xp .tiles{display:flex;flex-wrap:nowrap;gap:.75rem;margin:.75rem 0 0;padding:.35rem .25rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.screen--xp .tiles>li{flex:none}
-.screen--xp .tile{width:auto;gap:0}
-.screen--xp .tile__img{width:40px;height:40px;border-radius:.5rem;border-width:2px}
-.screen--xp .tile__t,.screen--xp .tile__d{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.screen--xp .tile--static{cursor:default}
-.screen--xp .tile:focus-visible .tile__img,.screen--xp .tile.is-on .tile__img{border-color:#bd88a8}
-.tiles__cap{min-height:1.6em;margin:.5rem 0 0;font-size:14pt;line-height:1.4}
 
 /* Imágenes dentro de los cuadros A y B de Tango y justificación matemática de Orbis */
 .rich .vz--media .vz-flow{align-items:stretch}
@@ -1034,7 +1025,6 @@ button.tile:hover .tile__img{border-color:#bd88a8}
 .rich .vz__cert:focus-visible{outline:3px solid #bd88a8;outline-offset:3px}
 
 /* Líneas blancas que molestaban la lectura: subrayado partido en los títulos de las tarjetas y regla del encabezado de sección que se cruza con el menú fijo */
-.band--link .band__title{text-decoration:none}
 .psec__head{border-bottom:0}
 
 /* Sobre mí según el diseño. Jerarquía: título 39 pt, secciones 24 pt, texto 14 pt, listas 12 pt, subtítulos de idioma 11 pt */
@@ -1073,12 +1063,6 @@ button.tile:hover .tile__img{border-color:#bd88a8}
 .screen--xp .xp--c .progs .prog{width:4.5rem;height:4.5rem;object-fit:contain}
 .screen--xp .xp--c .progs .progs__duo{display:grid;gap:.35rem;justify-items:center}
 .screen--xp .xp--c .progs .prog--w{width:6.5rem;height:auto}
-.screen--xp .certs-wrap{min-width:0;max-width:100%}
-.screen--xp .certs-wrap .tiles{justify-content:safe center;max-width:100%;position:relative}
-.screen--xp .tile{position:relative}
-.screen--xp .certs-wrap .tile__img{width:4.5rem;height:4.5rem;border-radius:.75rem;border-width:2px}
-.screen--xp .certs-wrap .tiles{gap:.875rem}
-.screen--xp .certs-wrap .tiles__cap{text-align:center}
 
 /* Contacto: botones violeta con ícono, red y usuario. Al pasar o enfocar, blanco sólido con texto negro */
 .screen--contact .contact{max-width:none}
@@ -1099,6 +1083,31 @@ button.tile:hover .tile__img{border-color:#bd88a8}
 .cbtn:hover .cbtn__go,.cbtn:focus-visible .cbtn__go{transform:translate(3px,-3px)}
 @media (prefers-reduced-motion:no-preference){.cbtn__go{transition:transform .15s}}
 
+/* Certificados: nombre y fecha siempre visibles; el que tiene certificado es un botón o un enlace */
+.screen--xp .certs-wrap{min-width:0;max-width:100%}
+.screen--xp .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:1.75rem 1rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.screen--xp .tiles>li{flex:none;width:9rem}
+.screen--xp .tile,.screen--xp a.tile{display:grid;justify-items:center;align-content:start;gap:.55rem;width:100%;padding:.4rem .25rem;background:none;border:0;border-radius:0;color:#ffffff;text-decoration:none;text-align:center;font:inherit;cursor:default}
+.screen--xp button.tile,.screen--xp a.tile{cursor:pointer}
+.screen--xp .tile__img{width:4.5rem;height:4.5rem;border-radius:.75rem;border-width:2px}
+.screen--xp .tile__t{font-size:11pt;line-height:1.25;font-weight:400;color:#ffffff}
+.screen--xp .tile__d{font-size:10pt;line-height:1.2;letter-spacing:.04em;color:#cac2bc}
+.screen--xp button.tile:hover .tile__img,.screen--xp a.tile:hover .tile__img,.screen--xp button.tile:focus-visible .tile__img,.screen--xp a.tile:focus-visible .tile__img{border-color:#bd88a8}
+.screen--xp button.tile:hover .tile__t,.screen--xp a.tile:hover .tile__t,.screen--xp button.tile:focus-visible .tile__t,.screen--xp a.tile:focus-visible .tile__t{text-decoration:underline;text-underline-offset:.18em}
+.screen--xp button.tile:focus-visible,.screen--xp a.tile:focus-visible{outline:3px solid #bd88a8;outline-offset:3px}
+
+/* Programas: nombre debajo de cada logo */
+.screen--xp .xp--c .progs{align-items:flex-start;gap:1.5rem 1.25rem;max-width:60rem;margin-inline:auto}
+.screen--xp .xp--c .progs>li{display:grid;justify-items:center;align-content:start;gap:.5rem;width:7rem}
+.screen--xp .xp--c .progs .progs__duo{height:4.5rem;align-content:center}
+.screen--xp .xp--c .progs .prog--cl{width:6rem;height:4.1rem;object-fit:contain;margin-block:.2rem}
+.prog__n{font-size:11pt;line-height:1.25;text-align:center;color:#ffffff}
+
+/* Franjas de sector sin líneas blancas. El duotono se hace con un filtro SVG sobre la imagen y no con una capa de mezcla, que en pantallas con escala fraccionaria (125 %, 150 %) dejaba una línea clara en el borde */
+.band::after{content:none}
+.band__img{filter:grayscale(1) brightness(1.45) contrast(1.1) url(#duo7)}
+.band:hover .band__img,.band:focus-visible .band__img,.band[aria-current] .band__img{filter:grayscale(1) brightness(1.45) contrast(1.1) url(#duo9)}
+
 /* MOBILE:BEGIN — escala tipográfica para lectura en celular (pt). Cuerpo 12, texto chico 10,5, etiquetas 10. Títulos: 30 / 20 / 17 / 15 / 13. scale.py no toca este bloque. */
 @media (max-width:40rem){
   .brand__title{font-size:30pt!important}
@@ -1114,10 +1123,18 @@ button.tile:hover .tile__img{border-color:#bd88a8}
   .screen--about .about__contact span,.tzchip{font-size:12pt!important}
   .screen--xp .xp--c .progs .prog{width:3.5rem;height:3.5rem}
   .screen--xp .xp--c .progs .prog--w{width:5.5rem;height:auto}
-  .screen--xp .certs-wrap .tile__img{width:3.5rem;height:3.5rem}
+  .screen--xp .xp--c .progs .progs__duo{height:3.5rem}
+  .screen--xp .xp--c .progs .prog--cl{width:4.8rem;height:3.3rem}
+  .screen--xp .xp--c .progs>li{width:5.5rem}
+  .prog__n{font-size:10.5pt!important}
+  .screen--xp .tiles{gap:1.25rem .5rem}
+  .screen--xp .tiles>li{width:6.4rem}
+  .screen--xp .certs-wrap .tile__img,.screen--xp .tile__img{width:3.5rem;height:3.5rem}
+  .screen--xp .tile__t{font-size:10.5pt!important}
+  .screen--xp .tile__d{font-size:10pt!important}
   .rich p,.rich li,.rich dd,.rich td,.rich .rc-note,.rich .vz__n,.rich td:first-child,
   .rich :is(.rc-sub,.rc-sub b,.rc-p__sub,.rc-st li,.rc-tl li,.rc-two2>div,.rc-alt,.rc-mini,.rc-mini b,.rc-alt b,.aportes li>span,.mx__none,.mx__rule,.gr__l,.rc-chip,figcaption,.rc-facts dd,details summary,li>div>span,li>div>strong,.vz-flow>div>b,.vz-tens>div>b),
-  .abox li,.abox p,.edu span,.xp .edu li span,.case .rich .aportes span,.tiles__cap{font-size:12pt!important}
+  .abox li,.abox p,.edu span,.xp .edu li span,.case .rich .aportes span,
   .rich :is(.vz-flow>div>span,.vz-bar__l){font-size:10.5pt!important}
   .rich .rc-sans{font-size:16pt!important}
   .rich .vz-tiles b{font-size:16pt!important}

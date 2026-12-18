@@ -1,7 +1,5 @@
 # Portfolio. Consuelo Oyarvide
 
-Sitio: https://oyarvideconsueloscript.github.io/portfolio.oyarvide
-
 Product Management con foco en manufactura y UX. Sitio estático en HTML5, CSS3 y JavaScript sin librerías, en español y en inglés.
 
 - `index.html`: elección de idioma
