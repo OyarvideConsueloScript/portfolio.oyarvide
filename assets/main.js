@@ -96,3 +96,24 @@
   };
   fmt(); setInterval(fmt, 30000);
 })();
+
+/* Certificados en una fila: línea con nombre y fecha al pasar, enfocar o tocar */
+(() => {
+  const ul = document.querySelector('.screen--xp .tiles'); if (!ul) return;
+  const cap = document.createElement('p'); cap.className = 'tiles__cap'; cap.setAttribute('aria-live', 'polite');
+  ul.after(cap);
+  const info = el => { const t = el.querySelector('.tile__t'), d = el.querySelector('.tile__d'); return t ? (t.textContent + (d ? ' · ' + d.textContent : '')) : ''; };
+  const items = [...ul.querySelectorAll('.tile')];
+  items.forEach(el => {
+    const txt = info(el);
+    if (el.tagName !== 'BUTTON') { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'img'); el.setAttribute('aria-label', txt); }
+    else el.setAttribute('aria-label', (document.documentElement.lang === 'en' ? 'View certificate: ' : 'Ver certificado: ') + txt);
+    const show = () => { items.forEach(x => x.classList.toggle('is-on', x === el)); cap.textContent = txt; };
+    el.addEventListener('mouseenter', show); el.addEventListener('focus', show);
+    el.addEventListener('mouseleave', () => { if (document.activeElement !== el) { el.classList.remove('is-on'); cap.textContent = ''; } });
+    el.addEventListener('blur', () => { el._armed = false; el.classList.remove('is-on'); cap.textContent = ''; });
+    /* en pantalla táctil, el primer toque muestra el nombre y el segundo abre el certificado */
+    el.addEventListener('pointerdown', e => { el._touch = e.pointerType === 'touch'; });
+    el.addEventListener('click', e => { if (el._touch && !el._armed) { e.stopImmediatePropagation(); el._armed = true; show(); } el._touch = false; }, true);
+  });
+})();
